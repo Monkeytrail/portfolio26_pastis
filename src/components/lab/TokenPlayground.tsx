@@ -268,7 +268,7 @@ export default function TokenPlayground() {
           Label on accent: {ratio.toFixed(1)}:1 {ratio >= 4.5 ? '· AA ✓' : '· below AA'}
         </p>
 
-        <a href="https://pastis-ds.netlify.app" target="_blank" rel="noopener noreferrer" className="lab-ds-link">
+        <a href="https://pastis.jeroenvanginneken.be" target="_blank" rel="noopener noreferrer" className="lab-ds-link">
           Explore system ↗
         </a>
       </div>
