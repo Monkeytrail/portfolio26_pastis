@@ -16,7 +16,7 @@ const client = createClient({
 
 const heroSubheadline = `10+ years designing complex software that people rely on every day. Based in Antwerp.
 
-At Dematic I design accessible warehouse management software for automated warehouses, working to WCAG 2.2 AA, and work on the design system behind it. I also built Pastis, the web-component design system that runs this site. Before that I created accessible services for governments and universities at viaVictor, and e-commerce platforms for JBC and Omoda.
+At KION I design accessible warehouse management software for automated warehouses, working to WCAG 2.2 AA, and maintain and expand the design system, in both code and Figma, that more than ten applications use. I also built Pastis, the web-component design system that runs this site. Before that I created accessible services for governments and universities at viaVictor, and e-commerce platforms for JBC and Omoda.
 
 I work closely with developers and prototype in code, with AI, so decisions rest on something real.
 
