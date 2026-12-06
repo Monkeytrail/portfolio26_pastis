@@ -38,6 +38,13 @@ export default async function RootLayout({
       </head>
       <body>
         <Script src="/pastis.js" strategy="afterInteractive" />
+        {process.env.NODE_ENV === 'production' && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id="521010b1-c262-4c61-83e4-d6d22cb49f0f"
+            strategy="afterInteractive"
+          />
+        )}
         <ThemeProvider>
           <SiteShell
             brand={settings?.brand}
