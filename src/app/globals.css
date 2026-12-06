@@ -27,6 +27,10 @@ html[data-scroll-theme="light"] {
   --text-secondary: #231f20;
   --text-tertiary: #5c6069;
   --border-default: #ddd9d1;
+  /* Pastis light-theme values; the dark-theme orange and yellow fail contrast on paper */
+  --action-secondary: #9c3f00;
+  --action-secondary-text: #ffffff;
+  --border-focus: #8a5200;
 }
 
 /* ============================================================
