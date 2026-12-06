@@ -518,6 +518,16 @@ img {
   margin: 0;
 }
 
+.project-note {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .project-meta {
   margin: 1.25rem 0 0;
   font-size: 0.875rem;

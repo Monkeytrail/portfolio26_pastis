@@ -177,6 +177,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <header className="project-intro">
           <h1 className="project-title">{project.title}</h1>
           {project.description && <p className="project-description">{project.description}</p>}
+          {project.screenshotNote && <p className="project-note">{project.screenshotNote}</p>}
           {metaParts.length > 0 && <p className="project-meta">{metaParts.join(' · ')}</p>}
           {project.links?.length > 0 && (
             <div className="project-link-pills">

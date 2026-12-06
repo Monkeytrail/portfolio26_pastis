@@ -38,6 +38,13 @@ export const project = defineType({
       rows: 4,
     }),
     defineField({
+      name: 'screenshotNote',
+      title: 'Screenshot Note',
+      type: 'text',
+      rows: 2,
+      description: 'Shown as a note below the description, e.g. for confidential work that can\'t be shown with screenshots.',
+    }),
+    defineField({
       name: 'client',
       title: 'Client',
       type: 'string',
