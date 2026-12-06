@@ -56,9 +56,9 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'homeAboutCtaLabel',
-      title: 'Hero — Secondary CTA Label',
+      title: 'Home — About Button Label',
       type: 'string',
-      description: 'e.g. "About me →"',
+      description: 'Button below Experience on the homepage, links to /about. Defaults to "More about me"; the → is added automatically.',
     }),
 
     // ── Work section ──
@@ -98,7 +98,7 @@ export const siteSettings = defineType({
       name: 'projectBackLinkLabel',
       title: 'Project — Back Link Label',
       type: 'string',
-      description: 'e.g. "← All work"',
+      description: 'Back pill on project and About pages. Defaults to "← Home"',
     }),
 
     // ── Contact ──

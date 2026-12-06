@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { client, safeFetch } from '@/sanity/lib/client';
 import { projectBySlugQuery, projectSlugsQuery, siteSettingsQuery } from '@/sanity/lib/queries';
 import { ogImageUrl, urlForImage } from '@/sanity/lib/image';
+import { BackPill } from '@/components/BackPill';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -146,11 +146,7 @@ export default async function ProjectPage({ params }: PageProps) {
   // Projects without screenshots (e.g. confidential work) show their homepage card image instead.
   const coverUrl = heroUrl ? null : urlForImage(project.coverImage);
 
-  const backLink = (
-    <Link href="/" className="project-back-pill">
-      {settings?.projectBackLinkLabel ?? '← Work'}
-    </Link>
-  );
+  const backLink = <BackPill label={settings?.projectBackLinkLabel} />;
 
   return (
     <article className="project-page">

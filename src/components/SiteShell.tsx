@@ -26,7 +26,7 @@ export default function SiteShell({ children, brand, contactEmail, tagline, copy
     socialLinks?.dribbble && { label: 'Dribbble', href: socialLinks.dribbble, icon: 'db' },
   ].filter(Boolean) as { label: string; href: string; icon: string }[];
 
-  const hideNav = pathname === '/' || pathname?.startsWith('/work/');
+  const hideNav = pathname === '/' || pathname?.startsWith('/work/') || pathname?.startsWith('/about');
 
   return (
     <>

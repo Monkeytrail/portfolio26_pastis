@@ -282,89 +282,6 @@ img {
 }
 
 /* ============================================================
-   ABOUT PAGE
-   ============================================================ */
-.about-intro {
-  margin-bottom: 0.25rem;
-}
-
-.about-intro p {
-  color: var(--text-secondary);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
-}
-
-.about-skills {
-  font-size: 0.875rem;
-  color: var(--text-tertiary);
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-
-.about-exp-list,
-.about-edu-list {
-  list-style: none;
-  margin-top: 0;
-}
-
-.about-exp-item,
-.about-edu-item {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--border-default);
-}
-
-.about-exp-item:last-child,
-.about-edu-item:last-child {
-  border-bottom: 1px solid var(--border-default);
-}
-
-.about-exp-meta,
-.about-edu-meta {
-  font-size: 0.8125rem;
-  color: var(--text-tertiary);
-  margin-bottom: 0.2rem;
-}
-
-.about-exp-role {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
-}
-
-.about-edu-degree {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.about-exp-desc {
-  font-size: 0.875rem;
-  color: var(--text-tertiary);
-  line-height: 1.65;
-  margin: 0;
-}
-
-.about-contact {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-  margin-top: 3rem;
-  margin-bottom: 0;
-}
-
-.about-contact a {
-  text-decoration: underline;
-  text-decoration-color: var(--border-default);
-  text-underline-offset: 3px;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
-}
-
-.about-contact a:hover {
-  color: var(--text-primary);
-  text-decoration-color: var(--action-primary);
-}
-
-/* ============================================================
    PROJECT DETAIL
    ============================================================ */
 .project-back-link {
@@ -469,6 +386,8 @@ img {
 
 .hp-exp-row:last-child { border-bottom: 1px solid var(--border-default); }
 
+.hp-exp-cta { margin-top: var(--space-xl); }
+
 /* Dim non-hovered rows */
 .hp-exp:has(.hp-exp-row:hover) .hp-exp-row { opacity: 0.35; }
 .hp-exp:has(.hp-exp-row:hover) .hp-exp-row:hover { opacity: 1; }
@@ -548,6 +467,9 @@ img {
 }
 
 .project-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: absolute;
   top: 24px;
   left: 24px;
@@ -709,65 +631,48 @@ img {
 }
 
 /* ============================================================
-   ABOUT — ADDITIONS
+   ABOUT PAGE — reuses the homepage .hp layout
    ============================================================ */
-.about-profile-img {
-  width: 80px;
-  height: 80px;
-  border-radius: var(--radius-full);
-  object-fit: cover;
-  margin-bottom: 1.5rem;
-}
+.about-back { padding-top: var(--space-lg); }
 
-.about-skill-cards {
+/* Same pill as the work detail pages, but in flow so it lines up with the column */
+.about-back .project-back-pill { position: static; }
+
+/* Text left, large portrait right; portrait stacks on top on small screens */
+.about-hero {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  margin: 1.5rem 0;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: start;
+  gap: var(--space-2xl);
+  padding-top: var(--space-2xl);
 }
 
-@media (max-width: 480px) { .about-skill-cards { grid-template-columns: 1fr; } }
-
-.about-skill-card {
-  padding: 1rem;
-  border-bottom: 1px solid var(--border-default);
+.about-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
 }
 
-.about-skill-card:nth-last-child(-n+2) { border-bottom: none; }
-
-@media (max-width: 480px) {
-  .about-skill-card:nth-last-child(-n+2) { border-bottom: 1px solid var(--border-default); }
-  .about-skill-card:last-child { border-bottom: none; }
+.about-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 24px;
 }
 
-.about-skill-card-title {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.375rem;
+@media (max-width: 768px) {
+  .about-hero { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .about-portrait { order: -1; max-width: 360px; }
 }
 
-.about-skill-card-desc {
+.about-row-title { display: block; }
+
+.about-row-note {
+  display: block;
+  margin-top: 0.375rem;
   font-size: 0.8125rem;
-  color: var(--text-tertiary);
   line-height: 1.6;
-  margin: 0;
-}
-
-.about-cv-link {
-  color: var(--text-secondary);
-  text-decoration: underline;
-  text-decoration-color: var(--border-default);
-  text-underline-offset: 3px;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
-}
-
-.about-cv-link:hover {
-  color: var(--text-primary);
-  text-decoration-color: var(--action-primary);
 }
 
 /* ============================================================

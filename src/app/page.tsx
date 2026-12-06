@@ -88,6 +88,11 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+          <div className="hp-cta-row hp-exp-cta">
+            <pastis-button variant="ghost" href="/about">
+              {settings?.homeAboutCtaLabel ?? 'More about me'} <span aria-hidden="true">→</span>
+            </pastis-button>
+          </div>
         </section>
       )}
 
