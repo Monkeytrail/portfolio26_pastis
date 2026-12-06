@@ -20,6 +20,7 @@ export const projectSlugsQuery = `*[_type == "project"]{ "slug": slug.current }`
 
 export const aboutQuery = `*[_type == "about"][0] {
   eyebrow, headline, subheadline, profileImage, intro, getInTouchLabel,
+  sections[]{ _key, heading, body, style, images[]{ _key, alt, caption, image } },
   skills, whatILove, skillCards,
   skillsSectionLabel, skillsSectionHeading, skillsSectionSubheading,
   experienceSectionLabel, experienceSectionHeading, experienceSectionSubheading, experience,

@@ -652,14 +652,8 @@ img {
 /* Same pill as the work detail pages, but in flow so it lines up with the column */
 .about-back .project-back-pill { position: static; }
 
-/* Text left, large portrait right; portrait stacks on top on small screens */
-.about-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  align-items: start;
-  gap: var(--space-2xl);
-  padding-top: var(--space-2xl);
-}
+/* Intro text, then the photo large across the column (cropped 4:3 by Sanity) */
+.about-hero { padding-top: var(--space-2xl); }
 
 .about-hero-text {
   display: flex;
@@ -667,26 +661,136 @@ img {
   gap: var(--space-lg);
 }
 
-.about-portrait {
+.about-hero-image {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
+  margin-top: var(--space-xl);
   border-radius: 24px;
 }
 
-@media (max-width: 768px) {
-  .about-hero { grid-template-columns: 1fr; gap: var(--space-xl); }
-  .about-portrait { order: -1; max-width: 360px; }
+/* Story sections: body uses .hp-bio; a single photo is full width, several form a 2- or 3-column grid from 640px */
+/* "Centered panel" section style, e.g. the colophon */
+.about-story-panel {
+  padding: var(--space-2xl) var(--space-lg);
+  border-radius: 24px;
+  background: var(--bg-elevated);
+  text-align: center;
 }
 
-.about-row-title { display: block; }
+.about-story-panel .hp-bio { margin-inline: auto; }
 
-.about-row-note {
+.about-story-heading {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-h3);
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.about-story-body a {
+  text-decoration: underline;
+  text-decoration-color: var(--border-default);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.about-story-body a:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--action-primary);
+}
+
+.about-story-images {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 640px) {
+  .about-story-images.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-story-images.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Portrait on the left sets the height; the two photos beside it share it in two rows */
+  .about-story-images.is-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .about-story-images.is-feature figure:first-child { grid-row: span 2; }
+}
+
+/* The stacked photos fill their cell (next/image fill); on phones they get a 3:2 shape */
+.about-story-images.is-feature figure:not(:first-child) {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.about-story-images.is-feature figure:not(:first-child) img { object-fit: cover; }
+
+@media (min-width: 640px) {
+  .about-story-images.is-feature figure:not(:first-child) { aspect-ratio: auto; }
+}
+
+.about-story-images figure { margin: 0; }
+
+.about-story-images img {
   display: block;
-  margin-top: 0.375rem;
-  font-size: 0.8125rem;
-  line-height: 1.6;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+/* Same tilt as the Pastis project cards: on hover the photo leans its top edge toward the viewer */
+.about-story-images figure { perspective: 1500px; }
+
+.about-story-images img {
+  transform-origin: center bottom;
+  transition: transform var(--duration-tilt) var(--ease-out-expo);
+}
+
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-story-images figure:hover img { transform: rotateX(-10deg); }
+}
+
+/* Touch screens can't hover: the caption sits under the photo */
+.about-story-images figcaption {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-caption);
+  color: var(--text-tertiary);
+}
+
+/* Filled photos in the block have no room below them: on touch screens their caption sits on the photo */
+@media (hover: none) {
+  .about-story-images.is-feature figure:not(:first-child) figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    padding: var(--space-xl) var(--space-md) var(--space-md);
+    border-radius: 0 0 24px 24px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45) 55%, transparent);
+    color: #fff;
+  }
+}
+
+/* With a mouse, the caption fades in over the bottom of the photo on hover */
+@media (hover: hover) {
+  .about-story-images figure { position: relative; }
+
+  .about-story-images figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    padding: var(--space-xl) var(--space-md) var(--space-md);
+    border-radius: 0 0 24px 24px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45) 55%, transparent);
+    color: #fff;
+    font-size: var(--font-size-body-sm);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .about-story-images figure:hover figcaption { opacity: 1; }
 }
 
 /* ============================================================
