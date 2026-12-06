@@ -33,7 +33,7 @@ const TOKENS = [
 export default function SystemPage() {
   return (
     <div className="prose">
-      <Link href="/" className="project-back-link">← Work</Link>
+      <Link href="/" className="project-back-link">← Home</Link>
 
       <p className="system-eyebrow">System</p>
       <h1>Pastis Design System</h1>

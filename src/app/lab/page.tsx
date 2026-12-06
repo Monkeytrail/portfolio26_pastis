@@ -14,7 +14,7 @@ const RSS_TAGS = ['Astro', 'Design system', 'Offline-first'];
 export default function LabPage() {
   return (
     <div className="prose">
-      <Link href="/" className="project-back-link">← Work</Link>
+      <Link href="/" className="project-back-link">← Home</Link>
       <p className="system-eyebrow">Lab</p>
       <h1>Experiments</h1>
       <p>
