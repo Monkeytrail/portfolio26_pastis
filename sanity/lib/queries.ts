@@ -37,3 +37,9 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0] {
   contactEmail, footerTagline, footerCopyright, socialLinks,
   proofItems, cvUrl
 }`;
+
+export const labQuery = `*[_type == "lab"][0] {
+  metaTitle, metaDescription, eyebrow, heading, intro,
+  playground { title, description, homeDescription, tags },
+  rssReader { title, description, homeDescription, tags }
+}`;

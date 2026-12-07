@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { client } from '@/sanity/lib/client';
-import { projectsQuery, aboutQuery, siteSettingsQuery } from '@/sanity/lib/queries';
+import { projectsQuery, aboutQuery, siteSettingsQuery, labQuery } from '@/sanity/lib/queries';
 import { urlForImage } from '@/sanity/lib/image';
 import { ScrollTheme } from '@/components/ScrollTheme';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
@@ -10,12 +10,14 @@ export default async function HomePage() {
   let projects: any[] = [];
   let about: any = null;
   let settings: any = null;
+  let lab: any = null;
 
   try {
-    [projects, about, settings] = await Promise.all([
+    [projects, about, settings, lab] = await Promise.all([
       client.fetch(projectsQuery),
       client.fetch(aboutQuery),
       client.fetch(siteSettingsQuery),
+      client.fetch(labQuery),
     ]);
   } catch { }
 
@@ -99,7 +101,7 @@ export default async function HomePage() {
       {/* Lab */}
       <section className="hp-section" data-scroll-theme="dark" aria-labelledby="lab-heading">
         <h2 id="lab-heading" className="hp-section-label">Lab</h2>
-        <LabGrid />
+        <LabGrid lab={lab} />
       </section>
 
     </div>

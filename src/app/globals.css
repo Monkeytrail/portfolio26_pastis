@@ -370,6 +370,9 @@ img {
   --pastis-project-card-title-lines: 2;
 }
 
+/* Cards get the same corners as the About photos; the component rounds its media with --radius-md */
+.hp-work-section pastis-project-card { --radius-md: var(--radius-2xl); }
+
 /* Stagger: the shelf bottom-aligns cards, so lifting the odd ones drops the even ones */
 .hp-work-section pastis-project-card:nth-child(odd) { margin-bottom: var(--space-3xl); }
 
@@ -666,14 +669,14 @@ img {
   width: 100%;
   height: auto;
   margin-top: var(--space-xl);
-  border-radius: 24px;
+  border-radius: var(--radius-2xl);
 }
 
 /* Story sections: body uses .hp-bio; a single photo is full width, several form a 2- or 3-column grid from 640px */
 /* "Centered panel" section style, e.g. the colophon */
 .about-story-panel {
   padding: var(--space-2xl) var(--space-lg);
-  border-radius: 24px;
+  border-radius: var(--radius-2xl);
   background: var(--bg-elevated);
   text-align: center;
 }
@@ -738,7 +741,7 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 24px;
+  border-radius: var(--radius-2xl);
 }
 
 /* Same tilt as the Pastis project cards: on hover the photo leans its top edge toward the viewer */
@@ -767,7 +770,7 @@ img {
     inset: auto 0 0;
     margin: 0;
     padding: var(--space-xl) var(--space-md) var(--space-md);
-    border-radius: 0 0 24px 24px;
+    border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
     background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45) 55%, transparent);
     color: #fff;
   }
@@ -782,7 +785,7 @@ img {
     inset: auto 0 0;
     margin: 0;
     padding: var(--space-xl) var(--space-md) var(--space-md);
-    border-radius: 0 0 24px 24px;
+    border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
     background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45) 55%, transparent);
     color: #fff;
     font-size: var(--font-size-body-sm);
@@ -872,7 +875,7 @@ pastis-spec-table::part(table) { table-layout: fixed; }
   gap: 1.25rem;
   padding: clamp(16px, 3vw, 28px);
   border: 1px solid var(--border-default);
-  border-radius: 1rem;
+  border-radius: var(--radius-2xl);
   background: var(--bg-card);
 }
 
